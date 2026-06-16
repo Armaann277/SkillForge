@@ -19,6 +19,7 @@ import {
   deleteCraftedItemFirestore 
 } from './lib/firebase';
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 // Seed initial stunning forged item so the Ascension room is gorgeous immediately
 const initialSeedItem = generateForgedItem(
@@ -262,6 +263,7 @@ export default function App() {
         </motion.div>
       </AnimatePresence>
       <Analytics />
+      <SpeedInsights />
     </div>
   );
 }
