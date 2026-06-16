@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:ital,wght@0,400;0,700;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+@theme {
+  --font-display-hero: "Anton", sans-serif;
+  --font-headline-lg: "Anton", sans-serif;
+  --font-headline-md: "Anton", sans-serif;
+  --font-display-hero-mobile: "Anton", sans-serif;
+  
+  --font-body-lg: "Archivo Narrow", sans-serif;
+  --font-body-md: "Archivo Narrow", sans-serif;
+  
+  --font-label-mono: "Space Mono", monospace;
+  
+  --color-surface-container-lowest: #0e0e0e;
+  --color-surface-container-low: #1b1c1c;
+  --color-surface-container: #1f2020;
+  --color-surface-container-high: #2a2a2a;
+  --color-surface-container-highest: #353535;
+  --color-on-surface: #e4e2e1;
+  --color-on-surface-variant: #e6beb2;
+  --color-outline: #ad897e;
+  --color-outline-variant: #5c4037;
+  --color-surface-tint: #ffb59e;
+  --color-primary: #ffb59e;
+  --color-on-primary: #5e1700;
+  --color-primary-container: #ff571a;
+  --color-on-primary-container: #521300;
+  --color-inverse-primary: #ae3200;
+  --color-secondary: #ffb68f;
+  --color-on-secondary: #542100;
+  --color-secondary-container: #fd7200;
+  --color-on-secondary-container: #582300;
+  --color-tertiary: #c8c6c5;
+  --color-on-tertiary: #313030;
+  --color-tertiary-container: #929090;
+  --color-on-tertiary-container: #2a2a29;
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-primary-fixed: #ffdbd0;
+  --color-primary-fixed-dim: #ffb59e;
+  --color-on-primary-fixed: #3a0b00;
+  --color-on-primary-fixed-variant: #852400;
+  --color-secondary-fixed: #ffdbca;
+  --color-secondary-fixed-dim: #ffb68f;
+  --color-on-secondary-fixed: #331100;
+  --color-on-secondary-fixed-variant: #773200;
+  --color-tertiary-fixed: #e5e2e1;
+  --color-tertiary-fixed-dim: #c8c6c5;
+  --color-on-tertiary-fixed: #1c1b1b;
+  --color-on-tertiary-fixed-variant: #474646;
+  --color-background: #131313;
+  --color-on-background: #e4e2e1;
+  --color-surface-variant: #353535;
+}
+
+body {
+  background-color: #0e0e0e;
+  color: #e4e2e1;
+  overflow-x: hidden;
+  font-family: var(--font-body-md);
+}
+
+/* Custom visual patterns for Cinematic Brutalism */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 99;
+}
+
+.film-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 100;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.scanning-line {
+  position: absolute;
+  width: 100%;
+  height: 100px;
+  z-index: 5;
+  background: linear-gradient(0deg, transparent 0%, rgba(255, 77, 0, 0.08) 50%, transparent 100%);
+  top: -100px;
+  animation: scan 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% { top: -100px; }
+  100% { top: 100%; }
+}
+
+.monolithic-text {
+  text-shadow: 6px 6px 0px rgba(0, 0, 0, 0.9);
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.monolithic-text:hover {
+  text-shadow: 12px 12px 0px rgba(255, 87, 26, 0.2);
+}
+
+.ember-glow {
+  box-shadow: 0 0 25px rgba(255, 77, 0, 0.25);
+}
+
+.impossible-geometry {
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+}
+
+.monolith-mask {
+  clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+}
+
+.ember-glow-intense {
+  box-shadow: 0 0 40px rgba(255, 87, 26, 0.4);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0e0e0e;
+}
+::-webkit-scrollbar-thumb {
+  background: #ff571a;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffb59e;
+}
+

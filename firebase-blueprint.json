@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile database entries",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "lastLogin": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Mastery experience, unlocked milestone progression, and active nodes record",
+      "type": "object",
+      "properties": {
+        "skillNodes": { "type": "array" },
+        "xpEarned": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["skillNodes", "xpEarned"]
+    },
+    "CraftedItem": {
+      "title": "CraftedItem",
+      "description": "Personalized cybernetic/brutalist artifact synthesized from skill focus alloys",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "archetype": { "type": "string" },
+        "alloy": { "type": "object" },
+        "purity": { "type": "number" },
+        "lore": { "type": "string" },
+        "color": { "type": "string" },
+        "forgedAt": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "id", "name"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Individual registered user account statistics and profile information"
+    },
+    "/user_progress/{userId}": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "The current activated skill milestones, accumulated XP, and timestamp of the user"
+    },
+    "/crafted_items/{itemId}": {
+      "schema": { "$ref": "#/entities/CraftedItem" },
+      "description": "Mastery artifacts and futuristic cyber-acoustic medals synthesized by users"
+    }
+  }
+}

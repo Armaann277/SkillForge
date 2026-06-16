@@ -1,0 +1,6 @@
+{
+  "name": "Skillforge",
+  "description": "A premium AI-powered skill mastery platform that helps users master any skill through personalized roadmaps, quests, XP progression, and interactive AI mentorship.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
